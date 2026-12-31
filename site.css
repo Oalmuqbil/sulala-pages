@@ -1,0 +1,27 @@
+.draft {
+  margin: 0.75rem 0 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--fill-2);
+}
+.to-ar,
+html[data-lang='en'] .to-en,
+html[data-lang='en'] [lang='ar']:not(.to-ar),
+html[data-lang='ar'] div[lang='en'],
+html[data-lang='ar'] .other {
+  display: none;
+}
+html[data-lang='en'] .to-ar {
+  display: inline-flex;
+}
+html[data-lang='en'] .other {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.other {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--fill-2);
+  scroll-margin-top: 1rem;
+}

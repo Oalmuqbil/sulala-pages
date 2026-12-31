@@ -1,0 +1,281 @@
+/*
+ * Shared frame of the public web pages (ن15): S16, S17, the not-found page and the legal
+ * pages. The one source of their tokens; web-colours.test keeps every colour equal to
+ * packages/ui (DESIGN «الاتجاه المعتمد», D193).
+ */
+@font-face {
+  font-family: Alexandria;
+  src: url('/a/assets/alexandria.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fill: #f1f4f0;
+  --fill-2: #e7ece6;
+  --text: #111712;
+  --text-2: #59645c;
+  --primary: #1b4332;
+  --on-primary: #ffffff;
+  /* D193: white at 78 % behind a 22 blur. */
+  --glass: rgb(255 255 255 / 0.78);
+  --radius-control: 18px;
+  --radius-card: 24px;
+  --radius-thumb: 18px;
+  --gutter: 1.25rem;
+  --frame: 35rem;
+  --font: Alexandria, system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --press: 120ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c110e;
+    --fill: #18201b;
+    --fill-2: #232d27;
+    --text: #eef2ee;
+    --text-2: #a3aea6;
+    --primary: #8fd3a8;
+    --on-primary: #0b1f13;
+    --glass: rgb(24 32 27 / 0.74);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text-2: var(--text);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A11Y-21: lets iOS text size (Dynamic Type) reach the page; rem sizes follow it. */
+@supports (font: -apple-system-body) {
+  html {
+    font: -apple-system-body;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+.site-header,
+.page,
+.site-footer {
+  width: 100%;
+  max-width: var(--frame);
+  margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
+
+.page {
+  flex: 1 0 auto;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  min-height: 3.5rem;
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.brand-mark {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+}
+
+.brand-mark.dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .brand-mark.light {
+    display: none;
+  }
+  .brand-mark.dark {
+    display: inline;
+  }
+}
+
+a {
+  color: var(--primary);
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.lang,
+.site-footer a,
+.site-footer .current {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.lang {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-header a,
+.site-footer a {
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  transition: opacity var(--press) var(--ease-out);
+}
+
+.site-header a:active,
+.site-footer a:active {
+  opacity: 0.6;
+}
+
+.site-footer {
+  margin-top: 2.5rem;
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.site-footer nav {
+  border-top: 1px solid var(--fill-2);
+}
+
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+}
+
+.site-footer a {
+  color: var(--text-2);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.site-footer .current {
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  /* A11Y-22: transparent, so forced-colour modes still draw the button's edge. */
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  transition:
+    transform var(--press) var(--ease-out),
+    opacity var(--press) var(--ease-out);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.button.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+/* ن3: a secondary button sits on fill-2 inside a fill surface. */
+.button.secondary {
+  background: var(--fill-2);
+  color: var(--text);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    opacity: 0.9;
+  }
+  .lang:hover,
+  .site-footer a:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header a,
+  .site-footer a,
+  .button {
+    transition: opacity 150ms linear;
+  }
+  .button:active {
+    transform: none;
+  }
+}

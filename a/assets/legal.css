@@ -1,0 +1,106 @@
+/*
+ * Reading rules of the legal and support pages (ن17), served same-origin (CSP `style-src
+ * 'self'`). Tokens, font, header, footer and buttons come from base.css, which every page
+ * links first; this sheet adds only what a long text needs: a 38rem measure (about 68
+ * characters), 16/1.8, a steady rhythm between headings and a table of contents.
+ */
+.legal .page {
+  max-width: calc(38rem + 2 * var(--gutter));
+  padding-bottom: 1rem;
+  line-height: 1.8;
+}
+.legal h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 1.5rem 0 0.5rem;
+}
+.legal h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 2rem 0 0.5rem;
+  scroll-margin-top: 1rem;
+}
+.legal p {
+  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
+}
+/* `.page`, not `.legal`: the body holds the footer's list too. */
+.page ul,
+.page ol {
+  margin: 0 0 1rem;
+  padding-inline-start: 1.5rem;
+}
+.page li {
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+.meta {
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+.toc {
+  margin: 1rem 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--fill);
+}
+.toc ol {
+  margin: 0;
+}
+.toc li {
+  margin: 0;
+}
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 700;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.empty {
+  margin: 1rem 0;
+  padding: 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--fill);
+}
+.legal .empty h2 {
+  margin: 0 0 0.25rem;
+}
+.empty p {
+  max-width: 48ch;
+  color: var(--text-2);
+}
+.empty .button {
+  margin-top: 0.25rem;
+}
+.legal .contacts {
+  list-style: none;
+  padding: 0;
+}
+.code {
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+}
+.page a {
+  font-weight: 700;
+}
+.contacts a,
+a.inline {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  touch-action: manipulation;
+}
+.contacts a:active,
+a.inline:active,
+.toc a:active {
+  opacity: 0.6;
+}
+@media (hover: hover) and (pointer: fine) {
+  .page a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
